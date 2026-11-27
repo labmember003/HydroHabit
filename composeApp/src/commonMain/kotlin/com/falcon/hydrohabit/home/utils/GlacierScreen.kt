@@ -38,6 +38,12 @@ import com.falcon.hydrohabit.ui.theme.waterColor
 import hydrohabit.composeapp.generated.resources.Res
 import hydrohabit.composeapp.generated.resources.water_svg
 import org.jetbrains.compose.resources.painterResource
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import com.falcon.hydrohabit.ui.GoalSourcesDialog
+import com.falcon.hydrohabit.ui.GoalSourcesLink
 
 @Composable
 fun GlacierScreen(
@@ -47,6 +53,7 @@ fun GlacierScreen(
     screenWidth: Dp,
     screenHeight: Dp
 ) {
+    var showSources by remember { mutableStateOf(false) }
     val waterPercentageFilled = animateFloatAsState(
         targetValue = onWaterTrackingResourceAmount.toFloat() / onTotalWaterTrackingResourceAmount.toFloat().coerceAtLeast(1f),
         label = "water",
@@ -82,7 +89,9 @@ fun GlacierScreen(
                 )
             )
         }
-        Spacer(modifier = Modifier.height(12.dp))
+        GoalSourcesLink(onClick = { showSources = true }, label = "How is my goal calculated?")
+        if (showSources) GoalSourcesDialog(onDismiss = { showSources = false })
+        Spacer(modifier = Modifier.height(4.dp))
         Glacier(
             screenHeight = screenHeight,
             screenWidth = screenWidth,

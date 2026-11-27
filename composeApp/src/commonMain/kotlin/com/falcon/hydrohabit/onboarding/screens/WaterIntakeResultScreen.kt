@@ -24,6 +24,12 @@ import com.falcon.hydrohabit.ui.theme.fontFamily
 import com.falcon.hydrohabit.ui.theme.fontFamilyLight
 import com.falcon.hydrohabit.ui.theme.primaryBlack
 import com.falcon.hydrohabit.ui.theme.primaryBlackLight
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import com.falcon.hydrohabit.ui.GoalSourcesDialog
+import com.falcon.hydrohabit.ui.GoalSourcesLink
 
 @Composable
 fun OnBoardingWaterIntakeResultScreen(
@@ -32,6 +38,7 @@ fun OnBoardingWaterIntakeResultScreen(
     getNavigate: () -> Unit,
     getBack: () -> Unit,
 ) {
+    var showSources by remember { mutableStateOf(false) }
     Column(
         modifier = modifier.fillMaxSize(),
         verticalArrangement = Arrangement.SpaceEvenly,
@@ -96,7 +103,10 @@ fun OnBoardingWaterIntakeResultScreen(
                 ),
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 28.dp)
             )
+            Spacer(modifier = Modifier.height(4.dp))
+            GoalSourcesLink(onClick = { showSources = true })   // App Store 1.4.1: citations next to the goal
         }
+        if (showSources) GoalSourcesDialog(onDismiss = { showSources = false })
         OnboardingIndicator(onboardingNav = 2)
         OnBoardingButtons(getNavigate, getBack)
     }

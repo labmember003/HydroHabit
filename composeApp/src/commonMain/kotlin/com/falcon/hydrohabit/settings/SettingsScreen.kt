@@ -61,6 +61,7 @@ import com.falcon.hydrohabit.ui.theme.primaryBlack
 import com.falcon.hydrohabit.ui.theme.primaryBlackLight
 import com.falcon.hydrohabit.ui.theme.waterColor
 import com.falcon.hydrohabit.features.profilescreen.utils.ProfileData
+import com.falcon.hydrohabit.ui.GoalSourcesDialog
 
 val intervalOptions = buildList {
     if (isDebugBuild) add("1 minute")
@@ -119,6 +120,7 @@ fun SettingsScreen(
     var showSoundDialog by remember { mutableStateOf(false) }
     var showHeightDialog by remember { mutableStateOf(false) }
     var showWeightDialog by remember { mutableStateOf(false) }
+    var showSourcesDialog by remember { mutableStateOf(false) }
     var showGenderDialog by remember { mutableStateOf(false) }
 
     val customSoundPicker = rememberCustomSoundPicker(
@@ -192,6 +194,15 @@ fun SettingsScreen(
             title = "Gender",
             value = gender.label(),
             onClick = { showGenderDialog = true }
+        )
+
+        Spacer(modifier = Modifier.height(4.dp))
+
+        // Where the daily goal comes from (App Store guideline 1.4.1: citations easy to find)
+        SettingsRow(
+            title = "How your goal is calculated",
+            value = "Sources",
+            onClick = { showSourcesDialog = true }
         )
 
         Spacer(modifier = Modifier.height(24.dp))
@@ -497,6 +508,8 @@ fun SettingsScreen(
             onDismiss = { showHeightDialog = false }
         )
     }
+
+    if (showSourcesDialog) GoalSourcesDialog(onDismiss = { showSourcesDialog = false })
 
     // Weight Input Dialog
     if (showWeightDialog) {
